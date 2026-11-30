@@ -17,8 +17,8 @@ public class Main extends JFrame implements ActionListener{
 
     MenuScreen menuScreen = new MenuScreen(this);
     MessageScreen messageScreen = new MessageScreen(this, gameData);
-    RPSSelectScreen rpsSelectScreen = new RPSSelectScreen(this, gameData, messageScreen);
     ResultScreen resultScreen = new ResultScreen(this, gameData);
+    RPSSelectScreen rpsSelectScreen = new RPSSelectScreen(this, gameData, messageScreen, resultScreen);
     ChooseNameScreen chooseNameScreen = new ChooseNameScreen(this, gameData, rpsSelectScreen);
 
     public Main(){

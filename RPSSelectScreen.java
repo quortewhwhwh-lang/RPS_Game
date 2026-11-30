@@ -7,6 +7,7 @@ public class RPSSelectScreen extends JPanel implements ActionListener{
     GameData gameData;
     MessageScreen messageScreen;
     ChooseNameScreen chooseNameScreen;
+    ResultScreen resultScreen;
     GridBagConstraints gbc = new GridBagConstraints();
 
     //add this to display the current round;
@@ -20,15 +21,16 @@ public class RPSSelectScreen extends JPanel implements ActionListener{
 
     //This code is repeated in ResultScreen class
     //Try to group this
-    GameImage rockImage = new GameImage("Rock.png", 100);
-    GameImage paperImage = new GameImage("Paper.png", 100);
-    GameImage scissorImage = new GameImage("Scissor.png", 100);
+    GameImage rockImage = new GameImage("Rock.png", 250, 160);
+    GameImage paperImage = new GameImage("Paper.png", 250, 160);
+    GameImage scissorsImage = new GameImage("Scissors.png", 250, 160);
 
 
-    public RPSSelectScreen(Main m, GameData gd, MessageScreen mS){
+    public RPSSelectScreen(Main m, GameData gd, MessageScreen mS, ResultScreen rS){
         main = m;
         messageScreen = mS;
         gameData = gd;
+        resultScreen = rS;
         setLayout(new GridBagLayout());
 
         title = new JLabel();
@@ -78,7 +80,7 @@ public class RPSSelectScreen extends JPanel implements ActionListener{
         gbc.gridx = 1;
         add(paperImage, gbc);
         gbc.gridx = 2;
-        add(scissorImage, gbc);
+        add(scissorsImage, gbc);
     }
 
     @Override
@@ -89,6 +91,7 @@ public class RPSSelectScreen extends JPanel implements ActionListener{
             } else {
                 gameData.setP2Pick(gameData.ROCK);
             }
+            resultScreen.updateScreen();
         }
         else if(e.getSource() == paperButton){
             if(gameData.getCurrentPlayer() == gameData.HOST){
@@ -96,6 +99,7 @@ public class RPSSelectScreen extends JPanel implements ActionListener{
             } else {
                 gameData.setP2Pick(gameData.PAPER);
             }
+            resultScreen.updateScreen();
         }
         else if(e.getSource() == scissorButton){
             if(gameData.getCurrentPlayer() == gameData.HOST){
@@ -103,6 +107,7 @@ public class RPSSelectScreen extends JPanel implements ActionListener{
             } else {
                 gameData.setP2Pick(gameData.SCISSOR);
             }
+            resultScreen.updateScreen();
         }
 
 

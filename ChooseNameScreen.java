@@ -25,7 +25,7 @@ public class ChooseNameScreen extends JPanel implements ActionListener{
         setLayout(new GridBagLayout());
 
         title = new JLabel("Choose Your Name!");
-        title.setFont(new Font("Monospaced", Font.BOLD, 24));
+        title.setFont(new Font("Monospaced", Font.BOLD, 48));
         gbc.gridx = 0;
         gbc.gridy = 0;
         gbc.gridwidth = 2;
@@ -34,7 +34,7 @@ public class ChooseNameScreen extends JPanel implements ActionListener{
         gbc.gridwidth = 1;
 
         player1 = new JLabel("Player 1: ");
-        Font playerFont = new Font("Arial", Font.PLAIN, 24);
+        Font playerFont = new Font("Arial", Font.PLAIN, 48);
         player1.setFont(playerFont);
         gbc.gridx = 0;
         gbc.gridy = 1;   

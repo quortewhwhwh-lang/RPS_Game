@@ -1,10 +1,14 @@
 public class GameData{
+    public final double imageScaling = 0.75;
+
     private String p1Name = "Player 1";
     private String p2Name = "Player 2";
 
     private int currentPlayer;
     public final int HOST = 0;
     public final int OPPONENT = 1;
+    private int hostScore = 0;
+    private int opponentScore = 0;
 
     private int p1Pick = -1;
     private int p2Pick = -1;
@@ -47,5 +51,22 @@ public class GameData{
         p2Pick = p;
     }
 
-    
+    public int getScore(int player){
+        if(player == HOST){
+            return hostScore;
+        } else {
+            return opponentScore;
+        }
+    }
+    public void incrementScore(int player){
+        if(player == HOST){
+            hostScore++;
+        } else {
+            opponentScore++;
+        }
+    }
+    public void resetScore(){
+        hostScore = 0;
+        opponentScore = 0;
+    }
 }

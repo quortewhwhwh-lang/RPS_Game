@@ -8,9 +8,8 @@ public class ResultScreen extends JPanel implements ActionListener{
 
     GridBagConstraints gbc = new GridBagConstraints();
 
-    GameImage rockImage = new GameImage("Rock.png", 250, 160);
-    GameImage paperImage = new GameImage("Paper.png", 250, 160);
-    GameImage scissorsImage = new GameImage("Scissors.png", 250, 160);
+    GameImage HostRPSImage = new GameImage("Rock.png", 500 * 0.75, 320 * 0.75);
+    GameImage OpponentRPSImage = new GameImage("Rock.png", 500 * 0.75, 320 * 0.75);
 
     JLabel scoreBoard;
     JLabel player1Won;
@@ -30,28 +29,39 @@ public class ResultScreen extends JPanel implements ActionListener{
 
         gbc.gridy = 0; // first row
 
-        player1Won = new JLabel(gameData.getP1Name() + " WON!");
+        player1Won = new JLabel();
+        Font winnerFont = new Font("Monospaced", Font.BOLD, 30);
+        player1Won.setFont(winnerFont);
         player1Won.setVisible(false);
         gbc.gridx = 0;
         add(player1Won, gbc);
 
-        scoreBoard = new JLabel("0 - 0");
+        scoreBoard = new JLabel();
+        scoreBoard.setFont(new Font("Monospaced", Font.BOLD, 30));
         gbc.gridx = 1;
         add(scoreBoard, gbc);
 
-        player2Won = new JLabel(gameData.getP2Name() + " WON!");
+        player2Won = new JLabel();
+        player2Won.setFont(winnerFont);
         player2Won.setVisible(false);
         gbc.gridx = 2;
         add(player2Won, gbc);
 
         //Player 1's pick
+        gbc.gridx = 0;
+        gbc.gridy = 1;
+        add(HostRPSImage, gbc);
         
         gbc.gridy = 1;
         gbc.gridx = 1;
-        message = new JLabel("ROCK beats PAPER");
+        message = new JLabel();
+        message.setFont(new Font("Monospaced", Font.BOLD, 24));
         add(message, gbc);
 
         //Player 2's pick
+        gbc.gridx = 2;
+        gbc.gridy = 1;
+        add(OpponentRPSImage, gbc);
 
         gbc.gridy = 2;
         gbc.gridx = 0;
@@ -66,23 +76,68 @@ public class ResultScreen extends JPanel implements ActionListener{
     }
 
     public void updateScreen(){
-        //DON"T USE ADD USE set image icon like: label.setIcon(newIcon)
+        player1Won.setVisible(false);
+        player2Won.setVisible(false);
         switch(gameData.getP1Pick()){
-            case 0 -> addImage(rockImage, 0, 1);
-            case 1 -> addImage(scissorsImage, 0, 1);
-            case 2 -> addImage(paperImage, 0, 1);
+            case 0 -> HostRPSImage.setImage("Rock.png");
+            case 1 -> HostRPSImage.setImage("Paper.png");
+            case 2 -> HostRPSImage.setImage("Scissors.png");
         }
         switch(gameData.getP2Pick()){
-            case 0 -> addImage(rockImage, 2, 1);
-            case 1 -> addImage(scissorsImage, 2, 1);
-            case 2 -> addImage(paperImage, 2, 1);
+            case 0 -> OpponentRPSImage.setImage("Rock.png");
+            case 1 -> OpponentRPSImage.setImage("Paper.png");
+            case 2 -> OpponentRPSImage.setImage("Scissors.png");
         }
+
+        if(gameData.getP1Pick() == gameData.getP2Pick()){
+            message.setText("DRAW!");
+        } else {
+            switch (gameData.getP1Pick()) {
+                //You pick ROCK
+                case 0 -> {
+                    if(gameData.getP2Pick() == gameData.PAPER){
+                        showWinner(gameData.OPPONENT);
+                        message.setText("PAPER Beats ROCK");
+                    } else {
+                        showWinner(gameData.HOST);
+                        message.setText("ROCK Beats SCISSORS");
+                    }
+                }
+                //You pick PAPER
+                case 1 -> {
+                    if(gameData.getP2Pick() == gameData.ROCK){
+                        showWinner(gameData.HOST);
+                        message.setText("PAPER Beats ROCK");
+                    } else {
+                        showWinner(gameData.OPPONENT);
+                        message.setText("SCISSORS Beats PAPER");
+                    }
+                }
+                //You pick SCISSOR
+                case 2 -> {
+                    if(gameData.getP2Pick() == gameData.ROCK){
+                        showWinner(gameData.OPPONENT);
+                        message.setText("ROCK Beats SCISSORS");
+                    } else {
+                        showWinner(gameData.HOST);
+                        message.setText("SCISSORS Beats PAPER");
+                    }
+                }
+            }
+        }
+
+        scoreBoard.setText(gameData.getScore(gameData.HOST) + " - " + gameData.getScore(gameData.OPPONENT));
     }
 
-    public void addImage(GameImage image, int x, int y){
-        gbc.gridx = x;
-        gbc.gridy = y;
-        add(image, gbc);
+    public void showWinner(int player){
+        if(player == gameData.HOST){
+            player1Won.setText(gameData.getP1Name() + " WON!");
+            player1Won.setVisible(true);
+        } else {
+            player2Won.setText(gameData.getP2Name() + " WON!");
+            player2Won.setVisible(true);
+        }
+        gameData.incrementScore(player);
     }
 
     @Override
@@ -107,3 +162,5 @@ public class ResultScreen extends JPanel implements ActionListener{
 
 
 // use wait() function to add pauses
+// Add animation before showing the result
+// Sound effects

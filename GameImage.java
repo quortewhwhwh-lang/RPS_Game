@@ -9,14 +9,20 @@ public class GameImage extends JPanel{
     private final ImageIcon orginalImage;
     private final JLabel resizedImage;
 
-    public GameImage(String n, int w, int h){
+    public GameImage(String n, double w, double h){
         name = n;
-        width = w;
-        height = h;
+        width = (int)w;
+        height = (int)h;
 
         orginalImage = new ImageIcon(getClass().getResource("Assets/" + name));
         resizedImage = new JLabel(new ImageIcon(orginalImage.getImage().getScaledInstance(width, height, Image.SCALE_SMOOTH)));
         setVisible(true);
         add(resizedImage);
+    }
+
+    public void setImage(String name){
+        ImageIcon newImage = new ImageIcon(getClass().getResource("Assets/" + name));
+        ImageIcon resizedNewImage = new ImageIcon(newImage.getImage().getScaledInstance(width, height, Image.SCALE_SMOOTH));
+        resizedImage.setIcon(resizedNewImage);
     }
 }

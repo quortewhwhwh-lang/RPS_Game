@@ -1,8 +1,7 @@
 import java.awt.*;
-import java.awt.event.*;
 import javax.swing.*;
 
-public class Main extends JFrame implements ActionListener{
+public class Main extends JFrame{
     public static void main(String[] args) {
         new Main();
     }
@@ -13,8 +12,9 @@ public class Main extends JFrame implements ActionListener{
     public final int MESSAGE_SCREEN = 3;
     public final int RESULT_SCREEN = 4;
 
-    GameData gameData = new GameData();
+    GridBagConstraints gbc = new GridBagConstraints();
 
+    GameData gameData = new GameData();
     MenuScreen menuScreen = new MenuScreen(this);
     MessageScreen messageScreen = new MessageScreen(this, gameData);
     ResultScreen resultScreen = new ResultScreen(this, gameData);
@@ -23,18 +23,18 @@ public class Main extends JFrame implements ActionListener{
 
     public Main(){
         setTitle("RPS GAME 2.0");
-        setLayout(new FlowLayout());
+        setLayout(new GridBagLayout());
 
         menuScreen.setVisible(false);
-        add(menuScreen);
+        add(menuScreen, gbc);
         chooseNameScreen.setVisible(false);
-        add(chooseNameScreen);
+        add(chooseNameScreen, gbc);
         rpsSelectScreen.setVisible(false);
-        add(rpsSelectScreen);
+        add(rpsSelectScreen, gbc);
         messageScreen.setVisible(false);
-        add(messageScreen);
+        add(messageScreen, gbc);
         resultScreen.setVisible(false);
-        add(resultScreen);
+        add(resultScreen, gbc);
 
         showScreen(MENU_SCREEN);
 
@@ -56,10 +56,5 @@ public class Main extends JFrame implements ActionListener{
             case MESSAGE_SCREEN -> messageScreen.setVisible(true);
             case RESULT_SCREEN -> resultScreen.setVisible(true);
         }
-    }
-
-    @Override
-    public void actionPerformed(ActionEvent e){
-
     }
 }

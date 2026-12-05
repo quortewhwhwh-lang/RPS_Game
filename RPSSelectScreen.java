@@ -25,7 +25,6 @@ public class RPSSelectScreen extends JPanel implements ActionListener{
     GameImage paperImage = new GameImage("Paper.png", 250, 160);
     GameImage scissorsImage = new GameImage("Scissors.png", 250, 160);
 
-
     public RPSSelectScreen(Main m, GameData gd, MessageScreen mS, ResultScreen rS){
         main = m;
         messageScreen = mS;
@@ -34,14 +33,14 @@ public class RPSSelectScreen extends JPanel implements ActionListener{
         setLayout(new GridBagLayout());
 
         title = new JLabel();
-        title.setFont(new Font("Monospaced", Font.BOLD, 48));
+        title.setFont(new Font("Monospaced", Font.BOLD, 60));
         gbc.gridx = 0;
         gbc.gridy = 0;
         gbc.gridwidth = 3;
         add(title, gbc);
 
         instructions = new JLabel("Pick One");
-        instructions.setFont(new Font("Monospaced", Font.BOLD, 24));
+        instructions.setFont(new Font("Monospaced", Font.BOLD, 30));
         gbc.gridx = 0;
         gbc.gridy = 1;
         gbc.gridwidth = 3;
@@ -91,7 +90,6 @@ public class RPSSelectScreen extends JPanel implements ActionListener{
             } else {
                 gameData.setP2Pick(gameData.ROCK);
             }
-            resultScreen.updateScreen();
         }
         else if(e.getSource() == paperButton){
             if(gameData.getCurrentPlayer() == gameData.HOST){
@@ -99,7 +97,6 @@ public class RPSSelectScreen extends JPanel implements ActionListener{
             } else {
                 gameData.setP2Pick(gameData.PAPER);
             }
-            resultScreen.updateScreen();
         }
         else if(e.getSource() == scissorButton){
             if(gameData.getCurrentPlayer() == gameData.HOST){
@@ -107,7 +104,6 @@ public class RPSSelectScreen extends JPanel implements ActionListener{
             } else {
                 gameData.setP2Pick(gameData.SCISSOR);
             }
-            resultScreen.updateScreen();
         }
 
 
@@ -120,6 +116,7 @@ public class RPSSelectScreen extends JPanel implements ActionListener{
             title.setText(gameData.getP1Name() + "'s Turn");
             //Reset the message Screen
             gameData.setCurrentPlayer(gameData.HOST);
+            resultScreen.updateScreen();
             main.showScreen(main.RESULT_SCREEN);
         }
         messageScreen.setMessage(gameData.getCurrentPlayer());
